@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizRush - Test Your Knowledge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading" class="card">
+  <h2>Loading QuizRush...</h2>
+  <div class="loader"></div>
+</div>
+
+<!-- INTRO SCREEN -->
+<div id="intro" class="card hidden fade">
+  <h1>QuizRush </h1>
+  <p>Test your knowledge. Beat the timer. Top the score.</p>
+  <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 15px;">8 Questions • 10 Seconds Each</p>
+  
+  <!-- Category Selection -->
+  <label style="display: block; text-align: left; font-size: 12px; margin-bottom: 5px; color: #cbd5e1;">Category:</label>
+  <select id="categorySelect" style="width: 100%; padding: 8px; margin-bottom: 12px; border-radius: 6px; border: none; background: #1e293b; color: white; cursor: pointer;">
+    <option value="any">Any Category</option>
+    <option value="science">Science</option>
+    <option value="history">History</option>
+    <option value="geography">Geography</option>
+    <option value="sports">Sports</option>
+    <option value="entertainment">Entertainment</option>
+    <option value="general">General Knowledge</option>
+  </select>
+  
+  <!-- Difficulty Selection -->
+  <label style="display: block; text-align: left; font-size: 12px; margin-bottom: 5px; color: #cbd5e1;"> Difficulty:</label>
+  <select id="difficultySelect" style="width: 100%; padding: 8px; margin-bottom: 12px; border-radius: 6px; border: none; background: #1e293b; color: white; cursor: pointer;">
+    <option value="easy">Easy</option>
+    <option value="medium" selected>Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+  
+  <p style="font-size: 12px; color: #94a3b8; margin-bottom: 10px;"> Best Score: <span id="bestScore">0</span></p>
+  <p style="font-size: 12px; color: #94a3b8; margin-bottom: 15px;"> Tip: Press 1-4 to answer, M to mute</p>
+  <button onclick="updateGameSettings(); start()">Start Game 🚀</button>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game" class="card hidden fade">
+  <div class="top">
+    <span id="score">Score: 0</span>
+    <span id="streak">Streak: 0</span>
+    <span id="timer">Time: 10</span>
+  </div>
+
+  <h2 id="question">Question</h2>
+  <div id="options"></div>
+</div>
+
+<!-- SOUND EFFECT -->
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
